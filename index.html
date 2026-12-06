@@ -229,139 +229,136 @@
         </section>
 
 
-<!-- OUR SPECIAL DATES CALENDAR -->
-<section id="special-dates" class="content-section">
+<!-- =====================================
+     MY QUEEN XAMDI - ROMANTIC CALENDAR
+===================================== -->
+<section id="special-dates" class="content-section mq-calendar-section">
 
-    <h2 class="calendar-heading">
-        Our Special Dates 📅❤️
-    </h2>
-
-    <p class="calendar-intro">
-        Maalmaha qaar waa caadi, laakiin maalmaha aan wadaagno
-        waxay qalbigayga ku leeyihiin macne gaar ah. 🥰
-    </p>
-
-    <div class="love-calendar">
-
-        <div class="calendar-header">
-            <button type="button" onclick="changeLoveMonth(-1)">❮</button>
-
-            <h3 id="love-month-year">December 2026</h3>
-
-            <button type="button" onclick="changeLoveMonth(1)">❯</button>
-        </div>
-
-        <div class="calendar-weekdays">
-            <span>Sun</span>
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span>Fri</span>
-            <span>Sat</span>
-        </div>
-
-        <div class="calendar-days" id="love-calendar-days">
-            <!-- JavaScript ayaa maalmaha soo buuxinaya -->
-        </div>
-
-        <div class="calendar-legend">
-            <span>❤️ Special Day</span>
-            <span>🌹 Our Anniversary</span>
-            <span>💗 Today</span>
-        </div>
-
+    <div class="mq-hero">
+        <span class="mq-eyebrow">A LITTLE PLACE FOR OUR FOREVER</span>
+        <h2>Our Beautiful Memories <span>♡</span></h2>
+        <p>Every date has a story. Every memory has a place in my heart.</p>
+        <div class="mq-heart-line">✦ ───── ❤️ ───── ✦</div>
     </div>
 
-    <div class="selected-date-box">
-        <h3 id="selected-date-title">Our Memories ❤️</h3>
-
-        <div id="selected-date-events">
-            <p>Taabo maalin Calendar-ka si aad u aragto xusuusteeda. 🥰</p>
+    <div class="mq-stats">
+        <div class="mq-stat-card">
+            <span>💌</span>
+            <strong id="mq-memory-count">0</strong>
+            <small>Beautiful Memories</small>
+        </div>
+        <div class="mq-stat-card">
+            <span>🌹</span>
+            <strong id="mq-special-count">0</strong>
+            <small>Special Days</small>
+        </div>
+        <div class="mq-stat-card">
+            <span>💗</span>
+            <strong id="mq-month-count">0</strong>
+            <small>This Month</small>
         </div>
     </div>
 
-    <!-- ADD A SPECIAL DATE -->
+    <div class="mq-main-grid">
 
-    <div class="add-date-container">
+        <div class="mq-calendar-card">
+            <div class="mq-calendar-top">
+                <div>
+                    <span class="mq-small-label">OUR LOVE STORY</span>
+                    <h3 id="mq-month-year">December 2026</h3>
+                </div>
 
-        <h3>Ku dar Maalin Gaar ah 💌</h3>
+                <div class="mq-month-controls">
+                    <button type="button" id="mq-prev-month" aria-label="Previous month">‹</button>
+                    <button type="button" id="mq-today">Today</button>
+                    <button type="button" id="mq-next-month" aria-label="Next month">›</button>
+                </div>
+            </div>
 
-        <p>
-            Ku dar taariikh cusub iyo fariin gaar ah oo qalbigaaga ka timid.
-        </p>
+            <div class="mq-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span>
+                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
 
-        <form id="special-date-form">
+            <div id="mq-calendar-days" class="mq-calendar-days"></div>
 
-            <input
-                type="date"
-                id="special-date-input"
-                required
-            >
-
-            <input
-                type="text"
-                id="special-date-name"
-                placeholder="Magaca maalinta..."
-                required
-                maxlength="60"
-            >
-
-            <textarea
-                id="special-date-note"
-                placeholder="Qor xusuusta ama fariintaada jacaylka..."
-                rows="3"
-                maxlength="300"
-            ></textarea>
-
-            <button type="submit">
-                ❤️ Save Special Date
-            </button>
-
-        </form>
-
-        <p id="calendar-save-message"></p>
-
-    </div>
-
-    
-<!-- ALL SAVED MEMORIES -->
-<div class="memories-manager">
-
-    <div class="memories-manager-heading">
-        <span>💌</span>
-        <div>
-            <h3>Our Memory Collection</h3>
-            <p>Dhammaan xusuusaha qalbigayaga ku kaydsan ❤️</p>
+            <div class="mq-legend">
+                <span><i class="mq-dot mq-dot-today"></i> Today</span>
+                <span><i class="mq-dot mq-dot-memory"></i> Memory</span>
+                <span><i class="mq-dot mq-dot-anniversary"></i> Anniversary</span>
+            </div>
         </div>
+
+        <aside class="mq-selected-card">
+            <div class="mq-selected-icon">♡</div>
+            <span class="mq-small-label">A DAY TO REMEMBER</span>
+            <h3 id="mq-selected-title">Choose a date</h3>
+            <p class="mq-selected-hint">Taabo taariikh Calendar-ka si aad u aragto xusuusteeda. 🥰</p>
+            <div id="mq-selected-events" class="mq-selected-events"></div>
+        </aside>
+
     </div>
 
-    <div class="memories-manager-stats">
-        <div>
-            <strong id="memory-count">0</strong>
-            <span>Saved Memories</span>
+    <div class="mq-editor-card" id="mq-editor">
+        <div class="mq-editor-heading">
+            <div class="mq-editor-icon">✉️</div>
+            <div>
+                <span class="mq-small-label">CREATE A NEW MOMENT</span>
+                <h3 id="mq-editor-title">Add a Special Memory</h3>
+                <p>Ku kaydi maalintaas sheekadeeda iyo dareenkeeda. ❤️</p>
+            </div>
         </div>
-        <div>
-            <strong>❤️</strong>
-            <span>Our Moments</span>
+
+        <div class="mq-fields">
+            <div class="mq-field">
+                <label for="mq-date">📅 Memory Date</label>
+                <input type="date" id="mq-date">
+            </div>
+
+            <div class="mq-field">
+                <label for="mq-title">💖 Memory Title</label>
+                <input type="text" id="mq-title"
+                       maxlength="60"
+                       placeholder="Tusaale: Our First Meeting">
+            </div>
+
+            <div class="mq-field mq-field-full">
+                <label for="mq-note">💌 Your Love Message</label>
+                <textarea id="mq-note" rows="4" maxlength="500"
+                          placeholder="Qor xusuustaada quruxda badan halkan..."></textarea>
+            </div>
         </div>
+
+        <div class="mq-editor-actions">
+            <button type="button" id="mq-save" class="mq-primary-btn">♡ Save Memory</button>
+            <button type="button" id="mq-cancel" class="mq-secondary-btn" hidden>Cancel</button>
+        </div>
+
+        <p id="mq-status" class="mq-status" aria-live="polite"></p>
     </div>
 
-    <div id="all-memories-list" class="all-memories-list">
-        <!-- JavaScript ayaa halkan ku soo bandhigaya xusuusaha -->
+    <div class="mq-collection">
+        <div class="mq-collection-heading">
+            <div>
+                <span class="mq-small-label">ALL THE MOMENTS WE TREASURE</span>
+                <h3>Our Memory Collection <span>♡</span></h3>
+                <p>Xusuus kasta waa qayb ka mid ah sheekadeenna.</p>
+            </div>
+            <span class="mq-collection-badge" id="mq-collection-total">0 Memories</span>
+        </div>
+
+        <div class="mq-search">
+            <span>⌕</span>
+            <input type="search" id="mq-search-input" placeholder="Search our memories...">
+        </div>
+
+        <div id="mq-memory-list" class="mq-memory-list"></div>
     </div>
 
-    <p id="memory-empty-message" class="memory-empty">
-        Weli xusuus lama kaydin. Ku bilow inaad abuurto mid cusub. 🥰
-    </p>
-
-</div>
-
-    <div class="calendar-footer">
-        <p>
-            "Maalin kasta oo aan kula qaato waa xusuus aan qalbigayga
-            ku kaydsanayo, Janogashadaydiyey." ❤️
-        </p>
+    <div class="mq-footer-quote">
+        <span>“</span>
+        <p>Some dates are written on a calendar. Yours are written forever in my heart.</p>
+        <strong>Forever yours, my Queen Xamdi ❤️</strong>
     </div>
 
 </section>
@@ -2453,16 +2450,13 @@
     }); 
 
 
-/* ==========================================
-   OUR SPECIAL DATES CALENDAR
-========================================== */
-
-
-/* ==========================================
-   OUR SPECIAL DATES - FULL MEMORY MANAGER
-========================================== */
-
+/* =========================================
+   MY QUEEN XAMDI - NEW MEMORY CALENDAR
+========================================= */
 (function () {
+    "use strict";
+
+    const STORAGE_KEY = "xamdiSpecialDates";
 
     const monthNames = [
         "January", "February", "March", "April",
@@ -2470,101 +2464,101 @@
         "September", "October", "November", "December"
     ];
 
-    const storageKey = "xamdiSpecialDates";
+    const $ = id => document.getElementById(id);
 
+    let memories = [];
     let calendarDate = new Date();
     let selectedDate = new Date();
-    let editingMemoryId = null;
-    let specialDates = [];
+    let editingId = null;
 
-    try {
-        specialDates = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
-
-        if (!Array.isArray(specialDates)) {
-            specialDates = [];
-        }
-    } catch (error) {
-        specialDates = [];
+    function makeId() {
+        return "mq-" + Date.now().toString(36) +
+            Math.random().toString(36).slice(2);
     }
 
-    // Give older saved memories a unique ID
-    specialDates.forEach(memory => {
-        if (!memory.id) {
-            memory.id = (
-                Date.now().toString(36) +
-                Math.random().toString(36).slice(2)
+    function dateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
+    function parseDate(value) {
+        const parts = value.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatDate(value) {
+        return parseDate(value).toLocaleDateString("en-US", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    function loadMemories() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
             );
+
+            memories = Array.isArray(saved) ? saved : [];
+
+            memories = memories.filter(item =>
+                item && typeof item.date === "string" &&
+                typeof item.title === "string"
+            );
+
+            memories.forEach(item => {
+                if (!item.id) item.id = makeId();
+                if (typeof item.note !== "string") item.note = "";
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+        } catch (error) {
+            memories = [];
+            console.error("Calendar storage error:", error);
+            showStatus("Browser-ku ma akhrin karo xusuusaha kaydsan.", true);
         }
-    });
+    }
 
     function saveMemories() {
         try {
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(specialDates)
-            );
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
             return true;
         } catch (error) {
-            alert("Xusuusta lama kaydin. Hubi browser-kaaga.");
+            showStatus("Xusuusta lama kaydin. Hubi booska browser-ka.", true);
             return false;
         }
     }
 
-    saveMemories();
+    function showStatus(message, isError) {
+        const status = $("mq-status");
+        if (!status) return;
 
-    function dateKey(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
+        status.textContent = message;
+        status.style.color = isError ? "#c62850" : "#a34468";
     }
 
-    function getEventsForDate(date) {
-        const key = dateKey(date);
-        const events = [];
-
-        if (
-            date.getMonth() === 2 &&
-            date.getDate() === 15
-        ) {
-            events.push({
-                id: "anniversary",
-                title: "Our Love Anniversary 🌹",
-                note: "15 March 2024 — maalintii sheekadeenna jacaylku bilaabatay. ❤️💍",
-                anniversary: true
-            });
-        }
-
-        specialDates.forEach(memory => {
-            if (memory.date === key) {
-                events.push(memory);
-            }
-        });
-
-        return events;
+    function isAnniversary(date) {
+        return date.getMonth() === 2 && date.getDate() === 15;
     }
 
-    function renderLoveCalendar() {
-        const daysContainer = document.getElementById(
-            "love-calendar-days"
-        );
+    function memoriesForDate(key) {
+        return memories.filter(memory => memory.date === key);
+    }
 
-        const monthTitle = document.getElementById(
-            "love-month-year"
-        );
-
-        if (!daysContainer || !monthTitle) return;
+    function renderCalendar() {
+        const container = $("mq-calendar-days");
+        if (!container) return;
 
         const year = calendarDate.getFullYear();
         const month = calendarDate.getMonth();
 
-        monthTitle.textContent =
+        $("mq-month-year").textContent =
             monthNames[month] + " " + year;
 
-        daysContainer.innerHTML = "";
+        container.innerHTML = "";
 
         const firstDay = new Date(year, month, 1).getDay();
         const totalDays = new Date(year, month + 1, 0).getDate();
@@ -2574,442 +2568,342 @@
 
         for (let i = 0; i < firstDay; i++) {
             const empty = document.createElement("div");
-            empty.className = "calendar-empty";
-            daysContainer.appendChild(empty);
+            empty.className = "mq-calendar-empty";
+            container.appendChild(empty);
         }
 
         for (let day = 1; day <= totalDays; day++) {
-            const currentDate = new Date(year, month, day);
-            const currentKey = dateKey(currentDate);
-            const events = getEventsForDate(currentDate);
+            const date = new Date(year, month, day);
+            const key = dateKey(date);
+            const hasMemory = memoriesForDate(key).length > 0;
+            const anniversary = isAnniversary(date);
 
-            const dayButton = document.createElement("button");
-            dayButton.type = "button";
-            dayButton.className = "calendar-day";
-            dayButton.textContent = day;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "mq-calendar-day";
+            button.textContent = day;
 
-            if (currentKey === todayKey) {
-                dayButton.classList.add("today");
+            if (key === todayKey) button.classList.add("is-today");
+            if (hasMemory) button.classList.add("has-memory");
+            if (anniversary) button.classList.add("is-anniversary");
+            if (key === selectedKey) button.classList.add("is-selected");
+
+            if (hasMemory || anniversary) {
+                const heart = document.createElement("span");
+                heart.className = "mq-day-heart";
+                heart.textContent = "♥";
+                button.appendChild(heart);
             }
 
-            if (events.length > 0) {
-                dayButton.classList.add("special");
-
-                if (events.some(event => event.anniversary)) {
-                    dayButton.classList.add("anniversary");
-                }
-
-                const dot = document.createElement("span");
-                dot.className = "event-dot";
-                dot.textContent = "❤️";
-                dayButton.appendChild(dot);
-            }
-
-            if (currentKey === selectedKey) {
-                dayButton.classList.add("selected");
-            }
-
-            dayButton.addEventListener("click", function () {
-                selectedDate = new Date(year, month, day);
-                renderLoveCalendar();
-                showSelectedDateEvents();
+            button.addEventListener("click", function () {
+                selectedDate = parseDate(key);
+                renderCalendar();
+                renderSelectedDate();
             });
 
-            daysContainer.appendChild(dayButton);
+            container.appendChild(button);
         }
     }
 
-    // VIEW: Show selected date memories
-    function showSelectedDateEvents() {
-        const title = document.getElementById(
-            "selected-date-title"
-        );
+    function renderSelectedDate() {
+        const key = dateKey(selectedDate);
+        const title = $("mq-selected-title");
+        const events = $("mq-selected-events");
 
-        const container = document.getElementById(
-            "selected-date-events"
-        );
+        title.textContent = selectedDate.toLocaleDateString("en-US", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
 
-        if (!title || !container) return;
+        events.innerHTML = "";
 
-        const events = getEventsForDate(selectedDate);
+        if (isAnniversary(selectedDate)) {
+            const anniversary = document.createElement("div");
+            anniversary.className = "mq-selected-event";
 
-        title.textContent = selectedDate.toLocaleDateString(
-            "en-US",
-            {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }
-        ) + " ❤️";
+            const heading = document.createElement("h4");
+            heading.textContent = "Our Love Anniversary 🌹";
 
-        container.innerHTML = "";
+            const note = document.createElement("p");
+            note.textContent =
+                "15 March 2024 — maalintii sheekadeenna jacaylku bilaabatay. ❤️💍";
 
-        if (events.length === 0) {
-            const message = document.createElement("p");
-            message.textContent =
-                "Maalintan weli xusuus kuma kaydsana. 🥰";
-            container.appendChild(message);
+            anniversary.append(heading, note);
+            events.appendChild(anniversary);
+        }
+
+        const dayMemories = memoriesForDate(key);
+
+        dayMemories.forEach(memory => {
+            const card = document.createElement("div");
+            card.className = "mq-selected-event";
+
+            const heading = document.createElement("h4");
+            heading.textContent = memory.title;
+
+            const note = document.createElement("p");
+            note.textContent = memory.note || "A beautiful moment. ❤️";
+
+            card.append(heading, note);
+            events.appendChild(card);
+        });
+
+        if (!isAnniversary(selectedDate) && dayMemories.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "mq-selected-hint";
+            empty.textContent = "Maalintan weli xusuus kuma kaydsana. 🥰";
+            events.appendChild(empty);
+        }
+    }
+
+    function renderStats() {
+        const now = new Date();
+        const thisMonth = memories.filter(memory => {
+            const date = parseDate(memory.date);
+            return date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
+        });
+
+        $("mq-memory-count").textContent = memories.length;
+        $("mq-special-count").textContent =
+            new Set(memories.map(memory => memory.date)).size;
+        $("mq-month-count").textContent = thisMonth.length;
+        $("mq-collection-total").textContent =
+            memories.length + (memories.length === 1 ? " Memory" : " Memories");
+    }
+
+    function renderMemoryList(searchTerm) {
+        const list = $("mq-memory-list");
+        list.innerHTML = "";
+
+        const term = (searchTerm || "").toLowerCase();
+
+        const filtered = [...memories]
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .filter(memory =>
+                memory.title.toLowerCase().includes(term) ||
+                memory.note.toLowerCase().includes(term) ||
+                memory.date.includes(term)
+            );
+
+        if (filtered.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "mq-empty";
+            empty.textContent = memories.length
+                ? "Wax xusuus ah oo raadintaada la jaanqaadaya lama helin. 💗"
+                : "Weli xusuus lama kaydin. Ku bilow inaad abuurto xusuus qurux badan. 💌";
+            list.appendChild(empty);
             return;
         }
 
-        events.forEach(memory => {
-            const card = document.createElement("div");
-            card.className = "date-event-card";
+        filtered.forEach(memory => {
+            const card = document.createElement("article");
+            card.className = "mq-memory-card";
 
-            const heading = document.createElement("h4");
-            heading.textContent = memory.title;
+            const date = document.createElement("span");
+            date.className = "mq-memory-date";
+            date.textContent = "📅 " + formatDate(memory.date);
 
-            const description = document.createElement("p");
-            description.textContent = memory.note || "";
+            const title = document.createElement("h4");
+            title.textContent = memory.title;
 
-            card.appendChild(heading);
-            card.appendChild(description);
-
-            container.appendChild(card);
-        });
-    }
-
-    // VIEW: Show all memories
-    function renderAllMemories() {
-        const list = document.getElementById(
-            "all-memories-list"
-        );
-
-        const count = document.getElementById(
-            "memory-count"
-        );
-
-        const empty = document.getElementById(
-            "memory-empty-message"
-        );
-
-        if (!list) return;
-
-        list.innerHTML = "";
-
-        const sortedMemories = [...specialDates].sort(
-            (a, b) => a.date.localeCompare(b.date)
-        );
-
-        if (count) {
-            count.textContent = specialDates.length;
-        }
-
-        if (empty) {
-            empty.style.display =
-                sortedMemories.length === 0 ? "block" : "none";
-        }
-
-        sortedMemories.forEach(memory => {
-            const card = document.createElement("div");
-            card.className = "memory-item";
-
-            const top = document.createElement("div");
-            top.className = "memory-item-top";
-
-            const icon = document.createElement("span");
-            icon.className = "memory-item-icon";
-            icon.textContent = "💌";
-
-            const info = document.createElement("div");
-            info.className = "memory-item-info";
-
-            const heading = document.createElement("h4");
-            heading.textContent = memory.title;
-
-            const date = document.createElement("div");
-            date.className = "memory-item-date";
-
-            const parsedDate = new Date(memory.date + "T12:00:00");
-
-            date.textContent = parsedDate.toLocaleDateString(
-                "en-US",
-                {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                }
-            );
-
-            const note = document.createElement("div");
-            note.className = "memory-item-note";
-            note.textContent = memory.note || "Xusuus qurux badan ❤️";
-
-            info.appendChild(heading);
-            info.appendChild(date);
-            info.appendChild(note);
-
-            top.appendChild(icon);
-            top.appendChild(info);
+            const note = document.createElement("p");
+            note.textContent = memory.note || "A beautiful moment. ❤️";
 
             const actions = document.createElement("div");
-            actions.className = "memory-item-actions";
+            actions.className = "mq-memory-actions";
 
             const viewBtn = document.createElement("button");
             viewBtn.type = "button";
-            viewBtn.className = "memory-action-btn memory-view-btn";
-            viewBtn.textContent = "👁️ View";
-
-            viewBtn.addEventListener("click", function () {
-                jumpToMemory(memory);
-            });
+            viewBtn.textContent = "♡ View Date";
+            viewBtn.addEventListener("click", () => jumpToDate(memory.date));
 
             const editBtn = document.createElement("button");
             editBtn.type = "button";
-            editBtn.className = "memory-action-btn memory-edit-btn";
-            editBtn.textContent = "✏️ Edit";
-
-            editBtn.addEventListener("click", function () {
-                editMemory(memory.id);
-            });
+            editBtn.textContent = "✎ Edit";
+            editBtn.addEventListener("click", () => editMemory(memory.id));
 
             const deleteBtn = document.createElement("button");
             deleteBtn.type = "button";
-            deleteBtn.className = "memory-action-btn memory-delete-btn";
-            deleteBtn.textContent = "🗑️ Delete";
+            deleteBtn.textContent = "✕ Delete";
+            deleteBtn.addEventListener("click", () => deleteMemory(memory.id));
 
-            deleteBtn.addEventListener("click", function () {
-                deleteMemory(memory.id);
-            });
-
-            actions.appendChild(viewBtn);
-            actions.appendChild(editBtn);
-            actions.appendChild(deleteBtn);
-
-            card.appendChild(top);
-            card.appendChild(actions);
-
+            actions.append(viewBtn, editBtn, deleteBtn);
+            card.append(date, title, note, actions);
             list.appendChild(card);
         });
     }
 
-    // CALENDAR JUMP: Go directly to memory date
-    function jumpToMemory(memory) {
-        const parts = memory.date.split("-").map(Number);
+    function renderAll() {
+        renderCalendar();
+        renderSelectedDate();
+        renderMemoryList($("mq-search-input").value);
+        renderStats();
+    }
 
-        selectedDate = new Date(
-            parts[0],
-            parts[1] - 1,
-            parts[2]
-        );
+    function resetEditor() {
+        editingId = null;
+        $("mq-date").value = "";
+        $("mq-title").value = "";
+        $("mq-note").value = "";
+        $("mq-editor-title").textContent = "Add a Special Memory";
+        $("mq-save").textContent = "♡ Save Memory";
+        $("mq-cancel").hidden = true;
+    }
 
+    function saveMemory() {
+        const date = $("mq-date").value;
+        const title = $("mq-title").value.trim();
+        const note = $("mq-note").value.trim();
+
+        if (!date || !title) {
+            showStatus("Fadlan geli taariikhda iyo cinwaanka xusuusta. ❤️", true);
+            return;
+        }
+
+        const oldMemories = JSON.stringify(memories);
+
+        if (editingId) {
+            const memory = memories.find(item => item.id === editingId);
+            if (!memory) return;
+
+            memory.date = date;
+            memory.title = title;
+            memory.note = note;
+        } else {
+            memories.push({
+                id: makeId(),
+                date: date,
+                title: title,
+                note: note
+            });
+        }
+
+        if (!saveMemories()) {
+            memories = JSON.parse(oldMemories);
+            return;
+        }
+
+        selectedDate = parseDate(date);
         calendarDate = new Date(
-            parts[0],
-            parts[1] - 1,
+            selectedDate.getFullYear(),
+            selectedDate.getMonth(),
             1
         );
 
-        renderLoveCalendar();
-        showSelectedDateEvents();
-
-        const calendar = document.getElementById("love-month-year");
-
-        if (calendar) {
-            calendar.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }
+        resetEditor();
+        showStatus("Xusuustaada si qurux badan ayaa loo kaydiyey! ❤️");
+        renderAll();
     }
 
-    // EDIT: Load memory into the existing form
     function editMemory(id) {
-        const memory = specialDates.find(
-            item => item.id === id
-        );
-
+        const memory = memories.find(item => item.id === id);
         if (!memory) return;
 
-        editingMemoryId = id;
+        editingId = id;
 
-        document.getElementById("special-date-input").value =
-            memory.date;
+        $("mq-date").value = memory.date;
+        $("mq-title").value = memory.title;
+        $("mq-note").value = memory.note || "";
 
-        document.getElementById("special-date-name").value =
-            memory.title;
+        $("mq-editor-title").textContent = "Edit Your Memory ✎";
+        $("mq-save").textContent = "💾 Update Memory";
+        $("mq-cancel").hidden = false;
 
-        document.getElementById("special-date-note").value =
-            memory.note || "";
-
-        const submitButton = document.querySelector(
-            "#special-date-form button[type='submit']"
-        );
-
-        if (submitButton) {
-            submitButton.textContent = "💾 Update Memory";
-            submitButton.classList.add("editing");
-        }
-
-        const form = document.getElementById("special-date-form");
-
-        form.scrollIntoView({
+        $("mq-editor").scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
 
-        document.getElementById("special-date-name").focus();
-
-        const message = document.getElementById(
-            "calendar-save-message"
-        );
-
-        message.textContent = "Waxaad hadda wax ka beddelaysaa xusuustan. ✏️";
+        $("mq-title").focus();
+        showStatus("Waxaad hadda wax ka beddelaysaa xusuustan. 💗");
     }
 
-    // DELETE: Remove selected memory
     function deleteMemory(id) {
-        const memory = specialDates.find(
-            item => item.id === id
-        );
-
+        const memory = memories.find(item => item.id === id);
         if (!memory) return;
 
-        const confirmed = confirm(
-            "Ma hubtaa inaad tirtirayso xusuusta '" +
-            memory.title +
-            "'? Tallaabadan dib loogama noqon karo."
-        );
-
-        if (!confirmed) return;
-
-        const previousMemories = [...specialDates];
-
-        specialDates = specialDates.filter(
-            item => item.id !== id
-        );
-
-        if (!saveMemories()) {
-            specialDates = previousMemories;
+        if (!confirm("Ma hubtaa inaad tirtirayso xusuusta: " + memory.title + "?")) {
             return;
         }
 
-        if (editingMemoryId === id) {
-            resetMemoryForm();
+        const oldMemories = [...memories];
+        memories = memories.filter(item => item.id !== id);
+
+        if (!saveMemories()) {
+            memories = oldMemories;
+            return;
         }
 
-        renderAllMemories();
-        renderLoveCalendar();
-        showSelectedDateEvents();
+        if (editingId === id) resetEditor();
+
+        showStatus("Xusuusta waa la tirtiray.");
+        renderAll();
     }
 
-    // Reset form after saving or cancelling edit
-    function resetMemoryForm() {
-        editingMemoryId = null;
-
-        const form = document.getElementById(
-            "special-date-form"
+    function jumpToDate(value) {
+        selectedDate = parseDate(value);
+        calendarDate = new Date(
+            selectedDate.getFullYear(),
+            selectedDate.getMonth(),
+            1
         );
 
-        if (form) form.reset();
+        renderAll();
 
-        const submitButton = document.querySelector(
-            "#special-date-form button[type='submit']"
-        );
-
-        if (submitButton) {
-            submitButton.textContent = "❤️ Save Special Date";
-            submitButton.classList.remove("editing");
-        }
+        $("mq-calendar-days").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
     }
 
-    // Previous and next month
-    window.changeLoveMonth = function (direction) {
+    function changeMonth(amount) {
         calendarDate = new Date(
             calendarDate.getFullYear(),
-            calendarDate.getMonth() + direction,
+            calendarDate.getMonth() + amount,
             1
         );
 
         selectedDate = new Date(calendarDate);
-
-        renderLoveCalendar();
-        showSelectedDateEvents();
-    };
-
-    // SAVE or UPDATE memory
-    const dateForm = document.getElementById(
-        "special-date-form"
-    );
-
-    if (dateForm) {
-        dateForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            const dateValue = document.getElementById(
-                "special-date-input"
-            ).value;
-
-            const titleValue = document.getElementById(
-                "special-date-name"
-            ).value.trim();
-
-            const noteValue = document.getElementById(
-                "special-date-note"
-            ).value.trim();
-
-            const message = document.getElementById(
-                "calendar-save-message"
-            );
-
-            if (!dateValue || !titleValue) return;
-
-            const previousMemories = [...specialDates];
-
-            if (editingMemoryId) {
-                const index = specialDates.findIndex(
-                    item => item.id === editingMemoryId
-                );
-
-                if (index !== -1) {
-                    specialDates[index] = {
-                        ...specialDates[index],
-                        date: dateValue,
-                        title: titleValue,
-                        note: noteValue
-                    };
-                }
-            } else {
-                specialDates.push({
-                    id: Date.now().toString(36) +
-                        Math.random().toString(36).slice(2),
-                    date: dateValue,
-                    title: titleValue,
-                    note: noteValue
-                });
-            }
-
-            if (!saveMemories()) {
-                specialDates = previousMemories;
-                return;
-            }
-
-            selectedDate = new Date(dateValue + "T12:00:00");
-
-            calendarDate = new Date(
-                selectedDate.getFullYear(),
-                selectedDate.getMonth(),
-                1
-            );
-
-            resetMemoryForm();
-
-            message.textContent =
-                "Xusuustaada si guul leh ayaa loo kaydiyay! ❤️";
-
-            renderLoveCalendar();
-            showSelectedDateEvents();
-            renderAllMemories();
-        });
+        renderAll();
     }
 
-    // Initial display
-    renderLoveCalendar();
-    showSelectedDateEvents();
-    renderAllMemories();
+    function init() {
+        if (!$("mq-calendar-days")) return;
+
+        loadMemories();
+
+        $("mq-prev-month").addEventListener("click", () => changeMonth(-1));
+        $("mq-next-month").addEventListener("click", () => changeMonth(1));
+
+        $("mq-today").addEventListener("click", () => {
+            calendarDate = new Date();
+            selectedDate = new Date();
+            renderAll();
+        });
+
+        $("mq-save").addEventListener("click", saveMemory);
+        $("mq-cancel").addEventListener("click", () => {
+            resetEditor();
+            showStatus("Wax ka beddelkii waa la joojiyey.");
+        });
+
+        $("mq-search-input").addEventListener("input", event => {
+            renderMemoryList(event.target.value);
+        });
+
+        renderAll();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
 
 })();
-
        
 </script>
   
