@@ -2881,3 +2881,642 @@
         padding: 9px 6px;
     }
 }
+
+/* =========================================
+   MY QUEEN XAMDI - LUXURY ROMANTIC CALENDAR
+========================================= */
+
+.mq-calendar-section {
+    max-width: 1100px;
+    padding: 45px 18px;
+    color: #49313b;
+}
+
+.mq-hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.mq-eyebrow,
+.mq-small-label {
+    color: #c15b7c;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.mq-hero h2 {
+    color: #a82f59;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 12px 0;
+}
+
+.mq-hero h2 span,
+.mq-collection-heading h3 span {
+    color: #ed7eaa;
+}
+
+.mq-hero p {
+    color: #8e7480;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.mq-heart-line {
+    color: #d56d91;
+    margin-top: 18px;
+    letter-spacing: 3px;
+}
+
+.mq-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.mq-stat-card {
+    background: linear-gradient(145deg, #fff, #fff0f5);
+    border: 1px solid #f4d6e1;
+    border-radius: 20px;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(173, 65, 105, .07);
+}
+
+.mq-stat-card span {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 7px;
+}
+
+.mq-stat-card strong {
+    display: block;
+    color: #a82f59;
+    font-size: 1.7rem;
+}
+
+.mq-stat-card small {
+    display: block;
+    color: #987b88;
+    margin-top: 5px;
+    font-size: .75rem;
+}
+
+.mq-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(250px, .85fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.mq-calendar-card,
+.mq-selected-card,
+.mq-editor-card,
+.mq-collection {
+    background: rgba(255,255,255,.94);
+    border: 1px solid #f1d4df;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(151, 55, 91, .09);
+}
+
+.mq-calendar-card {
+    padding: 24px;
+}
+
+.mq-calendar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.mq-calendar-top h3 {
+    color: #a82f59;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    margin-top: 7px;
+}
+
+.mq-month-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.mq-month-controls button {
+    border: 0;
+    cursor: pointer;
+    border-radius: 12px;
+    background: #fff0f5;
+    color: #b3446c;
+    padding: 9px 12px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.mq-month-controls button:hover {
+    background: #b3446c;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.mq-weekdays,
+.mq-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+    text-align: center;
+}
+
+.mq-weekdays span {
+    color: #b66a84;
+    font-size: .76rem;
+    font-weight: 800;
+    padding: 8px 0;
+}
+
+.mq-calendar-day,
+.mq-calendar-empty {
+    min-width: 0;
+    aspect-ratio: 1;
+}
+
+.mq-calendar-day {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: #fff8fa;
+    color: #684b58;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.mq-calendar-day:hover {
+    background: #ffe2ec;
+    transform: translateY(-2px);
+}
+
+.mq-calendar-day.is-today {
+    border-color: #d36c91;
+    color: #b3446c;
+    font-weight: 900;
+}
+
+.mq-calendar-day.has-memory {
+    background: linear-gradient(145deg, #ffe1eb, #fff0f5);
+    color: #a82f59;
+    font-weight: 900;
+}
+
+.mq-calendar-day.is-anniversary {
+    background: linear-gradient(145deg, #b83b68, #e17b9e);
+    color: white;
+}
+
+.mq-calendar-day.is-selected {
+    outline: 3px solid #e99ab5;
+    outline-offset: 2px;
+    background: #b3446c;
+    color: white;
+}
+
+.mq-day-heart {
+    position: absolute;
+    bottom: 2px;
+    font-size: 8px;
+    color: #d94f80;
+}
+
+.mq-calendar-day.is-anniversary .mq-day-heart {
+    color: white;
+}
+
+.mq-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 23px;
+    color: #967783;
+    font-size: .72rem;
+}
+
+.mq-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mq-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.mq-dot-today { background: #d36c91; }
+.mq-dot-memory { background: #f0a2bd; }
+.mq-dot-anniversary { background: #a82f59; }
+
+.mq-selected-card {
+    padding: 28px 22px;
+    text-align: center;
+    background: linear-gradient(155deg, #fff7fa, #ffe8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mq-selected-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: white;
+    color: #c24d78;
+    font-size: 2.1rem;
+    box-shadow: 0 6px 20px rgba(173,65,105,.12);
+}
+
+.mq-selected-card h3 {
+    color: #a82f59;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    margin: 12px 0;
+}
+
+.mq-selected-hint {
+    color: #987b88;
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+.mq-selected-events {
+    margin-top: 15px;
+    text-align: left;
+}
+
+.mq-selected-event {
+    background: rgba(255,255,255,.85);
+    border: 1px solid #f4d5e0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.mq-selected-event h4 {
+    color: #a82f59;
+    margin-bottom: 7px;
+}
+
+.mq-selected-event p {
+    color: #826b76;
+    font-size: .85rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.mq-editor-card {
+    margin-top: 25px;
+    padding: 27px;
+}
+
+.mq-editor-heading {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.mq-editor-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #fff0f5;
+    border-radius: 16px;
+    font-size: 1.5rem;
+}
+
+.mq-editor-heading h3,
+.mq-collection-heading h3 {
+    color: #a82f59;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    margin: 5px 0;
+}
+
+.mq-editor-heading p,
+.mq-collection-heading p {
+    color: #967783;
+    font-size: .84rem;
+    line-height: 1.6;
+}
+
+.mq-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.mq-field {
+    text-align: left;
+}
+
+.mq-field-full {
+    grid-column: 1 / -1;
+}
+
+.mq-field label {
+    display: block;
+    color: #89566b;
+    font-size: .85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.mq-field input,
+.mq-field textarea,
+.mq-search input {
+    width: 100%;
+    border: 1px solid #efd3de;
+    background: #fffafd;
+    color: #573c48;
+    border-radius: 12px;
+    padding: 13px 14px;
+    outline: none;
+    font: inherit;
+    font-size: .9rem;
+    transition: .2s;
+}
+
+.mq-field input:focus,
+.mq-field textarea:focus,
+.mq-search input:focus {
+    border-color: #d36c91;
+    box-shadow: 0 0 0 3px rgba(211,108,145,.12);
+}
+
+.mq-field textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.mq-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.mq-primary-btn,
+.mq-secondary-btn {
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 23px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.mq-primary-btn {
+    color: white;
+    background: linear-gradient(135deg, #b3446c, #e17b9e);
+    box-shadow: 0 7px 17px rgba(179,68,108,.2);
+}
+
+.mq-secondary-btn {
+    color: #a34468;
+    background: #fff0f5;
+}
+
+.mq-primary-btn:hover,
+.mq-secondary-btn:hover {
+    transform: translateY(-2px);
+}
+
+.mq-status {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #a34468;
+    font-size: .85rem;
+}
+
+.mq-collection {
+    margin-top: 25px;
+    padding: 27px;
+}
+
+.mq-collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.mq-collection-badge {
+    flex-shrink: 0;
+    background: #fff0f5;
+    color: #a34468;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.mq-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+    background: #fffafd;
+    border: 1px solid #efd3de;
+    border-radius: 13px;
+    padding-left: 14px;
+    color: #c15b7c;
+    font-size: 1.4rem;
+}
+
+.mq-search input {
+    border: 0;
+    background: transparent;
+    box-shadow: none !important;
+}
+
+.mq-memory-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mq-memory-card {
+    border: 1px solid #f1d9e2;
+    border-radius: 17px;
+    padding: 17px;
+    background: linear-gradient(145deg, #fff, #fff7fa);
+    text-align: left;
+    transition: .25s;
+}
+
+.mq-memory-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(173,65,105,.09);
+}
+
+.mq-memory-date {
+    color: #bd6685;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.mq-memory-card h4 {
+    color: #a82f59;
+    margin: 9px 0;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+}
+
+.mq-memory-card p {
+    color: #846e78;
+    font-size: .84rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.mq-memory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.mq-memory-actions button {
+    border: 0;
+    border-radius: 20px;
+    padding: 7px 11px;
+    cursor: pointer;
+    background: #fff0f5;
+    color: #a34468;
+    font-size: .73rem;
+    font-weight: 800;
+}
+
+.mq-memory-actions button:hover {
+    background: #b3446c;
+    color: white;
+}
+
+.mq-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 15px;
+    color: #a17f8e;
+    line-height: 1.8;
+}
+
+.mq-footer-quote {
+    text-align: center;
+    padding: 35px 15px 10px;
+    color: #967783;
+}
+
+.mq-footer-quote > span {
+    color: #d36c91;
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    line-height: .8;
+}
+
+.mq-footer-quote p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.mq-footer-quote strong {
+    display: block;
+    color: #b3446c;
+    margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+    .mq-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mq-memory-list {
+        grid-template-columns: 1fr;
+    }
+
+    .mq-calendar-card,
+    .mq-editor-card,
+    .mq-collection {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mq-calendar-section {
+        padding: 30px 10px;
+    }
+
+    .mq-stats {
+        gap: 8px;
+    }
+
+    .mq-stat-card {
+        padding: 15px 5px;
+    }
+
+    .mq-stat-card strong {
+        font-size: 1.35rem;
+    }
+
+    .mq-stat-card small {
+        font-size: .65rem;
+    }
+
+    .mq-calendar-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mq-calendar-top h3 {
+        font-size: 1.3rem;
+    }
+
+    .mq-weekdays,
+    .mq-calendar-days {
+        gap: 4px;
+    }
+
+    .mq-calendar-day {
+        font-size: .8rem;
+        border-radius: 10px;
+    }
+
+    .mq-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .mq-field-full {
+        grid-column: auto;
+    }
+
+    .mq-collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
