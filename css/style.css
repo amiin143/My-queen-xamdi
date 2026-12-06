@@ -2693,3 +2693,191 @@
         gap: 9px;
     }
 }
+
+
+/* ======================================
+   ROMANTIC MEMORY COLLECTION MANAGER
+====================================== */
+
+.memories-manager {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 22px;
+    background: linear-gradient(145deg, #fff8fa, #fff0f5);
+    border: 1px solid #f3c5d3;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(211, 47, 82, 0.10);
+}
+
+.memories-manager-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.memories-manager-heading > span {
+    font-size: 2.5rem;
+    animation: heartbeat 1.8s infinite;
+}
+
+.memories-manager-heading h3 {
+    color: var(--rose-red);
+    font-family: Georgia, serif;
+    margin: 0 0 5px;
+}
+
+.memories-manager-heading p {
+    color: #888;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.memories-manager-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.memories-manager-stats > div {
+    background: white;
+    border: 1px solid #f5d5df;
+    border-radius: 14px;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.memories-manager-stats strong {
+    display: block;
+    color: var(--rose-red);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.memories-manager-stats span {
+    color: #888;
+    font-size: 0.78rem;
+}
+
+.all-memories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.memory-item {
+    background: white;
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid #f1d5df;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: 0.25s;
+}
+
+.memory-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(211,47,82,0.10);
+}
+
+.memory-item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.memory-item-icon {
+    font-size: 1.5rem;
+}
+
+.memory-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.memory-item-info h4 {
+    color: #c52d55;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+    font-family: Georgia, serif;
+}
+
+.memory-item-date {
+    color: #999;
+    font-size: 0.78rem;
+    margin-bottom: 9px;
+}
+
+.memory-item-note {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.memory-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.memory-action-btn {
+    flex: 1;
+    min-width: 75px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.memory-view-btn {
+    background: #fce4ec;
+    color: #c62852;
+}
+
+.memory-edit-btn {
+    background: #fff0d9;
+    color: #a56a13;
+}
+
+.memory-delete-btn {
+    background: #ffe6e6;
+    color: #c62828;
+}
+
+.memory-action-btn:hover {
+    filter: brightness(0.95);
+    transform: scale(1.03);
+}
+
+.memory-empty {
+    display: none;
+    text-align: center;
+    color: #999;
+    padding: 20px 5px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+#special-date-form button.editing {
+    background: #a56a13;
+}
+
+@media (max-width: 480px) {
+    .memories-manager {
+        padding: 15px;
+    }
+
+    .memory-item {
+        padding: 13px;
+    }
+
+    .memory-action-btn {
+        font-size: 0.72rem;
+        padding: 9px 6px;
+    }
+}
