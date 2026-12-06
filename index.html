@@ -89,7 +89,7 @@
        <button class="nav-btn locked" data-time="2026-03-14T22:00:00" onclick="openTab('future-dreams', this)">🔒 💭 Riyooyinkeena</button>
        <button class="nav-btn locked" data-time="2026-03-15T00:00:00" onclick="openTab('voice-note', this)">🔒 🎙️ Codkayga</button>
        <button class="nav-btn locked" data-time="2026-03-15T00:00:00" onclick="openTab('surprise', this)" style="background: #000; color: #ff1493; border-color: #ff1493;">🔒 🎁 Surprise</button>
-
+<button class="nav-btn" onclick="openTab('special-dates', this)">📅 Special Dates</button>
      
             </nav>
         </div>
@@ -228,6 +228,110 @@
             </div>
         </section>
 
+
+<!-- OUR SPECIAL DATES CALENDAR -->
+<section id="special-dates" class="content-section">
+
+    <h2 class="calendar-heading">
+        Our Special Dates 📅❤️
+    </h2>
+
+    <p class="calendar-intro">
+        Maalmaha qaar waa caadi, laakiin maalmaha aan wadaagno
+        waxay qalbigayga ku leeyihiin macne gaar ah. 🥰
+    </p>
+
+    <div class="love-calendar">
+
+        <div class="calendar-header">
+            <button type="button" onclick="changeLoveMonth(-1)">❮</button>
+
+            <h3 id="love-month-year">December 2026</h3>
+
+            <button type="button" onclick="changeLoveMonth(1)">❯</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <div class="calendar-days" id="love-calendar-days">
+            <!-- JavaScript ayaa maalmaha soo buuxinaya -->
+        </div>
+
+        <div class="calendar-legend">
+            <span>❤️ Special Day</span>
+            <span>🌹 Our Anniversary</span>
+            <span>💗 Today</span>
+        </div>
+
+    </div>
+
+    <div class="selected-date-box">
+        <h3 id="selected-date-title">Our Memories ❤️</h3>
+
+        <div id="selected-date-events">
+            <p>Taabo maalin Calendar-ka si aad u aragto xusuusteeda. 🥰</p>
+        </div>
+    </div>
+
+    <!-- ADD A SPECIAL DATE -->
+
+    <div class="add-date-container">
+
+        <h3>Ku dar Maalin Gaar ah 💌</h3>
+
+        <p>
+            Ku dar taariikh cusub iyo fariin gaar ah oo qalbigaaga ka timid.
+        </p>
+
+        <form id="special-date-form">
+
+            <input
+                type="date"
+                id="special-date-input"
+                required
+            >
+
+            <input
+                type="text"
+                id="special-date-name"
+                placeholder="Magaca maalinta..."
+                required
+                maxlength="60"
+            >
+
+            <textarea
+                id="special-date-note"
+                placeholder="Qor xusuusta ama fariintaada jacaylka..."
+                rows="3"
+                maxlength="300"
+            ></textarea>
+
+            <button type="submit">
+                ❤️ Save Special Date
+            </button>
+
+        </form>
+
+        <p id="calendar-save-message"></p>
+
+    </div>
+
+    <div class="calendar-footer">
+        <p>
+            "Maalin kasta oo aan kula qaato waa xusuus aan qalbigayga
+            ku kaydsanayo, Janogashadaydiyey." ❤️
+        </p>
+    </div>
+
+</section>
 
         <section id="quiz" class="content-section">
             <h2 style="color: var(--rose-red); margin-bottom: 20px; font-family: 'Georgia', serif; font-style: italic;">Intee In Le'eg Ayaad I Taqaanaa? 🎮❤️</h2>
@@ -2314,6 +2418,314 @@
         startScreen.classList.remove('d-none');
         currentIndex = 0;
     }); 
+
+
+/* ==========================================
+   OUR SPECIAL DATES CALENDAR
+========================================== */
+
+(function () {
+
+    const monthNames = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ];
+
+    const storageKey = "xamdiSpecialDates";
+
+    let calendarDate = new Date();
+    let selectedDate = new Date();
+
+    let specialDates = [];
+
+    // Load saved dates
+    try {
+        specialDates = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        if (!Array.isArray(specialDates)) {
+            specialDates = [];
+        }
+    } catch (error) {
+        specialDates = [];
+    }
+
+    function dateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function getEventsForDate(date) {
+
+        const key = dateKey(date);
+        const events = [];
+
+        // Our relationship anniversary: March 15
+        if (
+            date.getMonth() === 2 &&
+            date.getDate() === 15
+        ) {
+            events.push({
+                title: "Our Love Anniversary 🌹",
+                note: "15 March 2024 — maalintii sheekadeenna jacaylku bilaabatay. Sanad kasta waxaan u dabaaldegeynaa xusuusteenna quruxda badan. ❤️💍",
+                anniversary: true
+            });
+        }
+
+        // User-added special dates
+        specialDates.forEach(event => {
+            if (event.date === key) {
+                events.push(event);
+            }
+        });
+
+        return events;
+    }
+
+    function renderLoveCalendar() {
+
+        const daysContainer = document.getElementById(
+            "love-calendar-days"
+        );
+
+        const monthTitle = document.getElementById(
+            "love-month-year"
+        );
+
+        if (!daysContainer || !monthTitle) return;
+
+        const year = calendarDate.getFullYear();
+        const month = calendarDate.getMonth();
+
+        monthTitle.textContent =
+            monthNames[month] + " " + year;
+
+        daysContainer.innerHTML = "";
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        const todayKey = dateKey(new Date());
+        const selectedKey = dateKey(selectedDate);
+
+        // Empty spaces before first day
+        for (let i = 0; i < firstDay; i++) {
+
+            const empty = document.createElement("div");
+            empty.className = "calendar-empty";
+
+            daysContainer.appendChild(empty);
+        }
+
+        // Calendar days
+        for (let day = 1; day <= totalDays; day++) {
+
+            const currentDate = new Date(year, month, day);
+            const currentKey = dateKey(currentDate);
+
+            const events = getEventsForDate(currentDate);
+
+            const dayButton = document.createElement("button");
+
+            dayButton.type = "button";
+            dayButton.className = "calendar-day";
+            dayButton.textContent = day;
+
+            if (currentKey === todayKey) {
+                dayButton.classList.add("today");
+            }
+
+            if (events.length > 0) {
+
+                dayButton.classList.add("special");
+
+                if (events.some(event => event.anniversary)) {
+                    dayButton.classList.add("anniversary");
+                }
+
+                const dot = document.createElement("span");
+                dot.className = "event-dot";
+                dot.textContent = "❤️";
+
+                dayButton.appendChild(dot);
+            }
+
+            if (currentKey === selectedKey) {
+                dayButton.classList.add("selected");
+            }
+
+            dayButton.addEventListener("click", function () {
+
+                selectedDate = currentDate;
+
+                renderLoveCalendar();
+                showSelectedDateEvents();
+
+            });
+
+            daysContainer.appendChild(dayButton);
+        }
+    }
+
+    // Show events for selected date
+    function showSelectedDateEvents() {
+
+        const title = document.getElementById(
+            "selected-date-title"
+        );
+
+        const container = document.getElementById(
+            "selected-date-events"
+        );
+
+        if (!title || !container) return;
+
+        const events = getEventsForDate(selectedDate);
+
+        title.textContent = selectedDate.toLocaleDateString(
+            "en-US",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        ) + " ❤️";
+
+        container.innerHTML = "";
+
+        if (events.length === 0) {
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                "Maalintan weli xusuus gaar ah kuma kaydsana. " +
+                "Laakiin maalin kasta oo aan kula joogo waa xusuus. 🥰";
+
+            container.appendChild(message);
+
+            return;
+        }
+
+        events.forEach(event => {
+
+            const card = document.createElement("div");
+            card.className = "date-event-card";
+
+            const heading = document.createElement("h4");
+            heading.textContent = event.title;
+
+            const description = document.createElement("p");
+            description.textContent = event.note || "";
+
+            card.appendChild(heading);
+            card.appendChild(description);
+
+            container.appendChild(card);
+
+        });
+    }
+
+    // Previous and next month buttons
+    window.changeLoveMonth = function (direction) {
+
+        calendarDate = new Date(
+            calendarDate.getFullYear(),
+            calendarDate.getMonth() + direction,
+            1
+        );
+
+        selectedDate = new Date(calendarDate);
+
+        renderLoveCalendar();
+        showSelectedDateEvents();
+    };
+
+    // Add a new special date
+    const dateForm = document.getElementById(
+        "special-date-form"
+    );
+
+    if (dateForm) {
+
+        dateForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const dateInput = document.getElementById(
+                "special-date-input"
+            );
+
+            const nameInput = document.getElementById(
+                "special-date-name"
+            );
+
+            const noteInput = document.getElementById(
+                "special-date-note"
+            );
+
+            const message = document.getElementById(
+                "calendar-save-message"
+            );
+
+            const newEvent = {
+                date: dateInput.value,
+                title: nameInput.value.trim(),
+                note: noteInput.value.trim()
+            };
+
+            if (!newEvent.date || !newEvent.title) return;
+
+            specialDates.push(newEvent);
+
+            try {
+
+                localStorage.setItem(
+                    storageKey,
+                    JSON.stringify(specialDates)
+                );
+
+            } catch (error) {
+
+                specialDates.pop();
+
+                message.textContent =
+                    "Taariikhda lama kaydin. Hubi browser-kaaga.";
+
+                return;
+            }
+
+            selectedDate = new Date(
+                newEvent.date + "T12:00:00"
+            );
+
+            calendarDate = new Date(
+                selectedDate.getFullYear(),
+                selectedDate.getMonth(),
+                1
+            );
+
+            renderLoveCalendar();
+            showSelectedDateEvents();
+
+            message.textContent =
+                "Hambalyo! Maalintaada gaarka ah waa la kaydiyay. ❤️";
+
+            dateForm.reset();
+
+        });
+    }
+
+    // Start calendar
+    renderLoveCalendar();
+    showSelectedDateEvents();
+
+})();
 
        
 </script>
